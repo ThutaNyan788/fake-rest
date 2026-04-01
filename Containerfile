@@ -6,17 +6,14 @@ COPY . .
 
 RUN CGO_ENABLED=0 go build -o fake-rest .
 
-FROM docker.io/library/alpine:latest
+FROM scratch
 
-WORKDIR /app
-
-COPY --from=builder /app/fake-rest .
-
-ENV DELAY_SECONDS=0 ERROR_PERCENTAGE=0 HTTP_STATUS_CODE=200 HTTP_RESPONSE_MESSAGE="Success"
+ENV DELAY_SECONDS=0 ERROR_PERCENTAGE=0 HTTP_STATUS_CODE=200 HTTP_RESPONSE_MESSAGE="OK"
 
 EXPOSE 8080
 
-USER 1001
+COPY --from=builder /app/fake-rest /app/fake-rest
+
 
 CMD ["/app/fake-rest"]
 
